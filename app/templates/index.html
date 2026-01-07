@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume AI - Intelligent Resume Q&A Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Resume AI</h1>
+            <p>Your Intelligent Resume Assistant Powered by Ollama</p>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <!-- Resume Upload Section -->
+                <section class="upload-section">
+                    <h2>Upload Resume</h2>
+                    <div class="upload-area">
+                        <input type="file" id="resumeFile" accept=".txt,.pdf" hidden>
+                        <label for="resumeFile" class="file-label">
+                            <span class="upload-icon">📤</span>
+                            <span class="upload-text">Click to upload or drag & drop</span>
+                            <span class="file-info">Text files recommended (.txt)</span>
+                        </label>
+                    </div>
+                    <div id="resumeDisplay" class="resume-display" style="display: none;">
+                        <h3>Resume Loaded</h3>
+                        <div id="resumeContent" class="resume-content"></div>
+                        <button id="clearResume" class="btn-secondary" style="margin-top: 15px; width: 100%;">🗑️ Clear & Upload New</button>
+                    </div>
+                </section>
+
+                <!-- Q&A Section -->
+                <section class="qa-section">
+                    <h2>Ask Questions</h2>
+                    <div class="question-input-container">
+                        <input 
+                            type="text" 
+                            id="questionInput" 
+                            placeholder="What are your key skills? What experience do you have?" 
+                            disabled
+                        >
+                        <button id="askButton" class="btn-primary" disabled>
+                            Send
+                        </button>
+                    </div>
+
+                    <!-- Messages Section -->
+                    <div id="messagesContainer" class="messages-container">
+                        <div class="message info">
+                            <div class="info-message">👆 Upload a resume to start asking questions</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>✨ Powered by Ollama (llama3.2) | Flask Backend | Built for Smart Resume Analysis</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

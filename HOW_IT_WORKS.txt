@@ -1,0 +1,36 @@
+Resume AI - How It Works
+=======================
+
+1) Page load
+- Flask serves templates/index.html plus static/style.css and static/script.js.
+- script.js wires drag/drop, buttons, and immediately calls /api/gpu-info to show NVIDIA/AMD/CPU status.
+
+2) Uploading a resume
+- You drop/select a file (txt, pdf, docx, doc, rtf). Frontend validates type/size and POSTs it to /api/upload-resume.
+- Backend detects file type and extracts text:
+  * PDF -> PyPDF2
+  * DOCX -> python-docx
+  * DOC -> basic text decode
+  * RTF -> stripped text
+  * TXT -> tries multiple encodings (utf-8, utf-16, latin-1, cp1252, iso-8859-1)
+- Extracted text is kept in memory (resume_content). Frontend shows "Resume Loaded" with filename and enables View/Clear.
+
+3) Viewing the resume
+- "View Resume" fetches /api/get-resume.
+- script.js formats the text into headings/lists (formatResumeForDisplay) and shows it in a modal.
+
+4) Asking a question
+- You type a question and click Send. Frontend POSTs {question} to /api/ask-question.
+- Backend builds a strict prompt: use only stated resume info; do not guess; if missing, say it is not provided. Temperature is 0.3 to reduce hallucinations.
+- Backend calls local Ollama at http://localhost:11434/api/generate with the resume + prompt.
+- The model reply is returned and rendered in the chat with clean lists/paragraphs (formatAnswer).
+
+5) Clearing
+- Clear resets the loaded state on the frontend. (Server keeps the last resume in memory until replaced; we can add a server clear if you want.)
+
+6) GPU info
+- On load, /api/gpu-info runs detect_gpu(): checks nvidia-smi (NVIDIA), rocm-smi (AMD), else CPU. Result shows in the footer.
+
+Notes
+- Anti-hallucination: prompt explicitly forbids guessing and uses temperature 0.3.
+- For best accuracy, include key facts (e.g., age/grade) explicitly in the resume text.

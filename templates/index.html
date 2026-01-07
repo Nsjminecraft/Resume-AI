@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume AI - Intelligent Resume Q&A Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Resume AI</h1>
+            <p>Your Intelligent Resume Assistant Powered by Ollama</p>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <!-- Resume Upload Section -->
+                <section class="upload-section">
+                    <h2>Upload Resume</h2>
+                    <div class="upload-area">
+                        <input type="file" id="resumeFile" accept=".txt,.pdf,.docx,.doc,.rtf" hidden>
+                        <label for="resumeFile" class="file-label">
+                            <span class="upload-icon">📤</span>
+                            <span class="upload-text">Click to upload or drag & drop</span>
+                            <span class="file-info">Supported: .txt, .pdf, .docx, .doc, .rtf</span>
+                        </label>
+                    </div>
+                    <!-- Resume Loaded Indicator -->
+                    <div id="resumeIndicator" class="resume-indicator" style="display: none;">
+                        <div class="resume-loaded-badge">
+                            <span class="badge-icon">✓</span>
+                            <div class="badge-text">
+                                <span class="badge-title">Resume Loaded</span>
+                                <span class="badge-filename" id="resumeFilename"></span>
+                            </div>
+                        </div>
+                        <button id="viewResume" class="btn-view-resume">👁️ View Resume</button>
+                        <button id="clearResume" class="btn-clear">🗑️ Clear</button>
+                    </div>
+                </section>
+
+                <!-- Q&A Section -->
+                <section class="qa-section">
+                    <h2>Ask Questions</h2>
+                    <div class="question-input-container">
+                        <input 
+                            type="text" 
+                            id="questionInput" 
+                            placeholder="What are your key skills? What experience do you have?" 
+                            disabled
+                        >
+                        <button id="askButton" class="btn-primary" disabled>
+                            Send
+                        </button>
+                    </div>
+
+                    <!-- Messages Section -->
+                    <div id="messagesContainer" class="messages-container">
+                        <div class="message info">
+                            <div class="info-message">👆 Upload a resume to start asking questions</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>✨ Powered by Ollama (llama3.2) | Flask Backend | Built for Smart Resume Analysis</p>
+            <p id="gpuStatus" style="font-size: 0.85em; margin-top: 8px; opacity: 0.8;"></p>
+        </footer>
+    </div>
+
+    <!-- Resume Modal -->
+    <div id="resumeModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resume Preview</h3>
+                <button id="closeModal" class="modal-close">✕</button>
+            </div>
+            <div id="resumeModalContent" class="resume-modal-content"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
